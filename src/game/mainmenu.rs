@@ -1021,32 +1021,50 @@ pub fn handle_input(session: &mut GameSession) {
         return;
     }
 
+    if let SubMenu::Comic(slide) = session.submenu {
+        if session.eng.control.gamepad_connected
+            && session.action_cooldown <= 0.0
+            && session
+                .eng
+                .control
+                .get_gamepad_button_state(session.controller_mappings.abxy[0] as u8)
+        {
+            session.input_type = InputType::Gamepad;
+            advance_comic(session, slide);
+            session.action_cooldown = 0.25;
+        }
+        return;
+    }
+
     let start_pressed = super::control::start_pressed(session);
     if session.action_cooldown <= 0.0 && (start_pressed || session.eng.control.get_gamepad_button_state(session.controller_mappings.abxy[1] as u8)) {
         match session.submenu {
             Main => {
-                do_paper_sliding_sound(session);
-                session.returning_to_game = true;
+                //do_paper_sliding_sound(session);
+                //session.returning_to_game = true;
             },
             Settings => {
+                do_paper2_sound(session);
                 session.submenu = Main;
                 session.gamepadsel = 1;
             },
             Game => {
+                do_paper2_sound(session);
                 session.submenu = Settings;
                 session.gamepadsel = 4;
             },
             Audio => {
+                do_paper2_sound(session);
                 session.submenu = Settings;
                 session.gamepadsel = 5;
             },
             Graphics => {
+                do_paper2_sound(session);
                 session.submenu = Settings;
                 session.gamepadsel = 6;
             },
             _ => {},
         }
-        do_paper2_sound(session);
         session.action_cooldown = 0.25;
     }
 
@@ -1106,7 +1124,7 @@ fn activate_gamepad_selection(session: &mut GameSession) {
     match (session.submenu, session.gamepadsel) {
         (Main, 0) => {
             do_paper_sliding_sound(session);
-            session.returning_to_game = true;
+            session.submenu = SubMenu::Comic(0);
         },
         (Main, 1) => {
             session.submenu = Settings;
@@ -1212,6 +1230,17 @@ fn activate_gamepad_selection(session: &mut GameSession) {
             do_paper2_sound(session);
         }
         _ => {}
+    }
+}
+
+fn advance_comic(session: &mut GameSession, slide: u8) {
+    match slide {
+        0 => session.submenu = SubMenu::Comic(1),
+        1 => session.submenu = SubMenu::Comic(2),
+        _ => {
+            session.submenu = Main;
+            session.returning_to_game = true;
+        }
     }
 }
 

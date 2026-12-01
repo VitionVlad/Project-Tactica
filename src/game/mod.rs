@@ -440,6 +440,7 @@ pub struct GameSession {
     pub bwgcoef: f32,
     pub x_max_lv: f32,
     pub lgtext: UItext,
+    pub first10: u8,
 }
 
 pub fn do_paper_sound(session: &mut GameSession) {

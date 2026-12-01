@@ -564,7 +564,7 @@ pub fn initialize() -> GameSession {
     speakers[7].volume = 0.5;
     speakers[8].volume = 0.5;
     speakers[9].volume = 2.5;
-    speakers[9].play = true;
+    //speakers[9].play = true;
 
     let pivot_position = scn.objects[pivot.id].physic_object.pos;
     eng.cameras[0].physic_object.pos.x = pivot_position.x - 5.0;
@@ -579,7 +579,7 @@ pub fn initialize() -> GameSession {
             },
     );
 
-    viewport.object.physic_object.pos.x = eng.render.resolution_x as f32 * 4.5;
+    viewport.object.physic_object.pos.x = eng.render.resolution_x as f32 * 5.0;
 
     let mut session = GameSession {
         show_dbg_stat: false,
@@ -703,6 +703,7 @@ pub fn initialize() -> GameSession {
         bwgcoef: 1.0,
         x_max_lv,
         lgtext,
+        first10: 0,
     };
 
     load_settings(&mut session);

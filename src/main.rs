@@ -249,6 +249,10 @@ fn main() {
                         session.tredr = 0.0;
                     }
                 }
+                if session.first10 == 10{
+                    game::do_paper_sliding_sound(&mut session);
+                    session.first10 = 11;
+                }
                 mainmenu::update(&mut session);
                 mainmenu::handle_input(&mut session);
             },
@@ -271,6 +275,10 @@ fn main() {
         }
         if session.frame_count > 100000{
             session.frame_count = 0;
+        }
+        if session.first10 <= 10{
+            session.viewport.object.physic_object.pos.x = session.eng.render.resolution_x as f32 * 5.0;
+            session.first10 += 1;
         }
     }
 
