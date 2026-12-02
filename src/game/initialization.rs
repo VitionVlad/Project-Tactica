@@ -265,7 +265,7 @@ pub fn initialize() -> GameSession {
             &mut eng,
             matt,
             "assets/comiccyrinv.png",
-            "AaBbVvGgDdEe[]JjZzIiYyKkLlMmNnOoPpRrSsTtUuFfHhXxCc{}/*`~=@#$%^&()'0123456789,.;:%+-<>_?! ",
+            "AaBbVvGgDdEe[]JjZzIiYyKkLlMmNnOoPpRrSsTtUuFfHhXxCc{}/*`~=@#$%^&()'0123456789,.;:w+-<>_?! ",
             MeshUsage::PostPass,
         );
         menu_textcyr.push(t);
@@ -275,7 +275,7 @@ pub fn initialize() -> GameSession {
         &mut eng,
         matt,
         "assets/comiccyrinv.png",
-        "AaBbVvGgDdEe[]JjZzIiYyKkLlMmNnOoPpRrSsTtUuFfHhXxCc{}/*`~=@#$%^&()'0123456789,.;:%+-<>_?! ",
+        "AaBbVvGgDdEe[]JjZzIiYyKkLlMmNnOoPpRrSsTtUuFfHhXxCc{}/*`~=@#$%^&()'0123456789,.;:w+-<>_?! ",
         MeshUsage::PostPass,
     ));
 
