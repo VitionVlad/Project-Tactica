@@ -507,6 +507,14 @@ pub fn update(session: &mut GameSession) {
     }
 
     session.scn.objects[session.pivot.id].mesh.ubo[52] = 1.0;
+    for idleanim in session.idle_anim_indices.iter() {
+        session.scn.objects[*idleanim].mesh.ubo[52] = 1.0;
+        session.scn.objects[*idleanim].mesh.ubo[53] = 0.0;
+    }
+    for walkanim in session.walking_anim_indices.iter() {
+        session.scn.objects[*walkanim].mesh.ubo[52] = 1.0;
+        session.scn.objects[*walkanim].mesh.ubo[53] = 0.0;
+    }
 
     if !session.pivot.tbtmode {
         session.bwgcoef = 0.0;
@@ -541,6 +549,12 @@ pub fn update(session: &mut GameSession) {
         }
     } else {
         session.scn.objects[session.pivot.id].mesh.ubo[53] = 1.0;
+        for idleanim in session.idle_anim_indices.iter() {
+            session.scn.objects[*idleanim].mesh.ubo[53] = 1.0;
+        }
+        for walkanim in session.walking_anim_indices.iter() {
+            session.scn.objects[*walkanim].mesh.ubo[53] = 1.0;
+        }
         for enemy in &session.enemies {
             session.scn.objects[enemy.id].mesh.ubo[53] = 1.0;
         }

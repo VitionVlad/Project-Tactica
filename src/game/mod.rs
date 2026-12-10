@@ -10,6 +10,7 @@ pub mod mainmenu;
 pub mod rest;
 pub mod settings;
 pub mod tbt;
+pub mod animation;
 
 use crate::engine::{
     engine::Engine,
@@ -404,6 +405,8 @@ pub struct GameSession {
     pub logo: UIplane,
     pub ui_scale: f32,
     pub pivot: Pivot,
+    pub idle_anim_indices: Vec<usize>,
+    pub walking_anim_indices: Vec<usize>,
     pub tbtplates: Vec<TBTplate>,
     pub enemies: Vec<Enemy>,
     pub physics_objects: Vec<(usize, Vec3)>,
@@ -441,6 +444,9 @@ pub struct GameSession {
     pub x_max_lv: f32,
     pub lgtext: UItext,
     pub first10: u8,
+    pub last_move_direction: Direction,
+    pub current_anim_frame: usize,
+    pub anim_counter: usize,
 }
 
 pub fn do_paper_sound(session: &mut GameSession) {

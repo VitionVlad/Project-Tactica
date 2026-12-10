@@ -3,7 +3,7 @@ mod game;
 
 use game::{control, game_over, initialization, pause, rest, tbt};
 
-use crate::game::{GameState, demo_end, mainmenu, settings::save_settings};
+use crate::game::{GameState, animation, demo_end, mainmenu, settings::save_settings};
 
 fn main() {
     let mut session = initialization::initialize();
@@ -27,6 +27,7 @@ fn main() {
                     tbt::update(&mut session);
                 }
                 control::update(&mut session);
+                animation::anim_work(&mut session);
                 rest::update(&mut session);
                 game_over::handle(&mut session);
             },
