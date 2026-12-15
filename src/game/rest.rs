@@ -461,6 +461,8 @@ pub fn update(session: &mut GameSession) {
         }
     }
 
+    session.scn.objects[session.pivot.id].draw = false;
+    session.scn.objects[session.pivot.id].draw_shadow = false;
     session.scn.exec(&mut session.eng);
 
     match session.use_rt_lighting{

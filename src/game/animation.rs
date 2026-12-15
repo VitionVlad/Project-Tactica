@@ -8,8 +8,9 @@ pub fn pivot_animation(session: &mut GameSession){
     }else if speedx < -0.1{
         session.last_move_direction = crate::game::Direction::Left;
     }
-    if speedx.abs().max(speedz.abs()) > 0.25 {
+    if speedx.abs().max(speedz.abs()) > 0.5 {
         for i in 0..session.idle_anim_indices.len(){
+            session.scn.objects[session.idle_anim_indices[i]].physic_object.solid = false;
             session.scn.objects[session.idle_anim_indices[i]].physic_object.pos = session.scn.objects[session.pivot.id].physic_object.pos;
             session.scn.objects[session.idle_anim_indices[i]].physic_object.rot = Vec3{x: 1.5708, y: match session.last_move_direction {
                 crate::game::Direction::Right => 0.0,
@@ -20,6 +21,7 @@ pub fn pivot_animation(session: &mut GameSession){
             session.scn.objects[session.idle_anim_indices[i]].exec(&mut session.eng);
         }
         for i in 0..session.walking_anim_indices.len(){
+            session.scn.objects[session.walking_anim_indices[i]].physic_object.solid = false;
             session.scn.objects[session.walking_anim_indices[i]].physic_object.pos = session.scn.objects[session.pivot.id].physic_object.pos;
             session.scn.objects[session.walking_anim_indices[i]].physic_object.rot = Vec3{x: 1.5708, y: match session.last_move_direction {
                 crate::game::Direction::Right => 0.0,
@@ -37,6 +39,7 @@ pub fn pivot_animation(session: &mut GameSession){
         }
     }else{
         for i in 0..session.idle_anim_indices.len(){
+            session.scn.objects[session.idle_anim_indices[i]].physic_object.solid = false;
             session.scn.objects[session.idle_anim_indices[i]].physic_object.pos = session.scn.objects[session.pivot.id].physic_object.pos;
             session.scn.objects[session.idle_anim_indices[i]].physic_object.rot = Vec3{x: 1.5708, y: match session.last_move_direction {
                 crate::game::Direction::Right => 0.0,
@@ -53,6 +56,7 @@ pub fn pivot_animation(session: &mut GameSession){
             }
         }
         for i in 0..session.walking_anim_indices.len(){
+            session.scn.objects[session.walking_anim_indices[i]].physic_object.solid = false;
             session.scn.objects[session.walking_anim_indices[i]].physic_object.pos = session.scn.objects[session.pivot.id].physic_object.pos;
             session.scn.objects[session.walking_anim_indices[i]].physic_object.rot = Vec3{x: 1.5708, y: match session.last_move_direction {
                 crate::game::Direction::Right => 0.0,
