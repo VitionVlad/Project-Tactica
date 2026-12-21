@@ -455,7 +455,18 @@ pub fn initialize() -> GameSession {
     let mut idle_anim_indices = vec![0, 0, 0, 0, 0, 0];
     let mut walking_anim_indices = vec![0, 0, 0, 0, 0, 0];
 
-    for i in 0..scn.objects.len() {
+    let mut weframes = [
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+        Vec::new(),
+    ];
+
+    let mut animind = 0;
+
+    for i in 0..scn.objects.len() {//weframex, x 1..6
         let name = scn.objects[i].name.clone();
         if name.contains("pivot") {
             pivot.id = i;
@@ -489,7 +500,9 @@ pub fn initialize() -> GameSession {
                 alive: true,
                 start_pos: scn.objects[i].physic_object.pos,
                 initial_tile_id: None,
+                animind: animind
             });
+            animind += 1;
             configure_actor(&mut scn.objects[i].physic_object);
         } else if name.contains("light1_") {
             eng.lights.push(Light::new(LightType::Spot));
@@ -511,10 +524,21 @@ pub fn initialize() -> GameSession {
         }else if name.contains("iframe") {
             let ind = name[6..].parse::<usize>().unwrap_or(0);
             idle_anim_indices[ind-1] = i;
-        }
-        else if name.contains("wframe") {
+        }else if name.contains("wframe") {
             let ind = name[6..].parse::<usize>().unwrap_or(0);
             walking_anim_indices[ind-1] = i;
+        }else if name.contains("weframe1") {
+            weframes[0].push(i);
+        }else if name.contains("weframe2") {
+            weframes[1].push(i);
+        }else if name.contains("weframe3") {
+            weframes[2].push(i);
+        }else if name.contains("weframe4") {
+            weframes[3].push(i);
+        }else if name.contains("weframe5") {
+            weframes[4].push(i);
+        }else if name.contains("weframe6") {
+            weframes[5].push(i);
         }
         if name.contains("ns_") {
             scn.objects[i].physic_object.solid = false;
@@ -721,6 +745,7 @@ pub fn initialize() -> GameSession {
         last_move_direction: crate::game::Direction::Right,
         current_anim_frame: 0,
         anim_counter: 0,
+        weframes,
     };
 
     load_settings(&mut session);

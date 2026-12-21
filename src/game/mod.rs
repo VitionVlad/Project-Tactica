@@ -144,6 +144,7 @@ pub struct Enemy {
     pub alive: bool,
     pub start_pos: Vec3,
     pub initial_tile_id: Option<usize>,
+    pub animind: usize,
 }
 
 pub struct TBTplate {
@@ -447,6 +448,7 @@ pub struct GameSession {
     pub last_move_direction: Direction,
     pub current_anim_frame: usize,
     pub anim_counter: usize,
+    pub weframes: [Vec<usize>; 6],
 }
 
 pub fn do_paper_sound(session: &mut GameSession) {

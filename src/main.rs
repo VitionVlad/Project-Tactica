@@ -30,6 +30,9 @@ fn main() {
                 animation::anim_work(&mut session);
                 rest::update(&mut session);
                 game_over::handle(&mut session);
+                if session.making_step{
+                    session.making_step = false;
+                }
             },
             game::GameState::Gameover => {
                 if session.resize_cnt != session.eng.render.resize_count{

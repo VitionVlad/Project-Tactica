@@ -50,7 +50,7 @@ pub fn update(session: &mut GameSession) {
     }
 
     if session.making_step {
-        session.making_step = false;
+        //session.making_step = false;
         for plate in &mut session.tbtplates {
             plate.enemy_id = None;
         }
