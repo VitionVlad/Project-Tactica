@@ -18,7 +18,6 @@ pub fn pivot_animation(session: &mut GameSession){
                 _ => 0.0,
             }, z: 0.0}.to_quat();
             session.scn.objects[session.idle_anim_indices[i]].draw = false;
-            //session.scn.objects[session.idle_anim_indices[i]].exec(&mut session.eng);
         }
         for i in 0..session.walking_anim_indices.len(){
             session.scn.objects[session.walking_anim_indices[i]].physic_object.solid = false;
@@ -29,12 +28,9 @@ pub fn pivot_animation(session: &mut GameSession){
                 _ => 0.0,
             }, z: 0.0}.to_quat();
             if i == session.current_anim_frame{
-                //session.pivot.anim_index = session.idle_anim_indices[i];
                 session.scn.objects[session.walking_anim_indices[i]].draw = true;
-                //session.scn.objects[session.walking_anim_indices[i]].exec(&mut session.eng);
             }else{
                 session.scn.objects[session.walking_anim_indices[i]].draw = false;
-                //session.scn.objects[session.walking_anim_indices[i]].exec(&mut session.eng);
             }
         }
     }else{
@@ -47,12 +43,9 @@ pub fn pivot_animation(session: &mut GameSession){
                 _ => 0.0,
             }, z: 0.0}.to_quat();
             if i == session.current_anim_frame{
-                //session.pivot.anim_index = session.idle_anim_indices[i];
                 session.scn.objects[session.idle_anim_indices[i]].draw = true;
-                //session.scn.objects[session.idle_anim_indices[i]].exec(&mut session.eng);
             }else{
                 session.scn.objects[session.idle_anim_indices[i]].draw = false;
-                //session.scn.objects[session.idle_anim_indices[i]].exec(&mut session.eng);
             }
         }
         for i in 0..session.walking_anim_indices.len(){
@@ -76,17 +69,18 @@ pub fn pivot_animation(session: &mut GameSession){
                 let speedx = session.scn.objects[session.enemies[j].id].physic_object.speed.x;
                 let speedz = session.scn.objects[session.enemies[j].id].physic_object.speed.z;
                 if speedx.abs().max(speedz.abs()) > 0.5 {
-                    session.scn.objects[ind].draw = true;
                     session.scn.objects[ind].physic_object.solid = false;
+                    session.scn.objects[ind].draw = true;
                     session.scn.objects[ind].draw_shadow = true;
                     session.scn.objects[ind].mesh.ubo[53] = 1.0;
 
                     session.scn.objects[session.enemies[j].id].draw = false;
                     session.scn.objects[session.enemies[j].id].draw_shadow = false;
                 }else{
-                    session.scn.objects[ind].draw = false;
                     session.scn.objects[ind].physic_object.solid = false;
+                    session.scn.objects[ind].draw = false;
                     session.scn.objects[ind].draw_shadow = false;
+                    session.scn.objects[ind].mesh.ubo[53] = 1.0;
 
                     session.scn.objects[session.enemies[j].id].draw = true;
                     session.scn.objects[session.enemies[j].id].draw_shadow = true;
@@ -94,11 +88,15 @@ pub fn pivot_animation(session: &mut GameSession){
             }   
         }else{
             for j in 0..session.weframes[i].len(){
+                session.scn.objects[session.enemies[j].id].draw = true;
+                session.scn.objects[session.enemies[j].id].draw_shadow = true;
+
                 let ind = session.weframes[i][j];
                 session.scn.objects[ind].physic_object.pos = session.scn.objects[session.enemies[j].id].physic_object.pos;
                 session.scn.objects[ind].draw = false;
                 session.scn.objects[ind].draw_shadow = false;
                 session.scn.objects[ind].physic_object.solid = false;
+                session.scn.objects[ind].mesh.ubo[53] = 1.0;
             }
         }
     }
