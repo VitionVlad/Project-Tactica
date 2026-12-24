@@ -9,7 +9,10 @@ use super::settings::load_settings;
 
 pub fn initialize() -> GameSession {
     let mut eng = Engine::new(crate::engine::render::render::RenderDebug::None);
-    eng.render.set_title("Project Tactica -- Dev build --");
+    eng.render.set_title("Project Tactica!");
+
+    let icon = ImageAsset::other_load("assets/icon.png");
+    eng.render.set_icon(1024, 1024, icon.data);
 
     let gmtxt = JsonF::load_from_file("assets/text.json");
     let chosen_language = 0;
