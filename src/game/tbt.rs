@@ -137,6 +137,10 @@ pub fn update(session: &mut GameSession) {
             enemy_object.acceleration.z = -(enemy_object.pos.z - plate_position.z) * 10.0;
         }
     }
+
+    if session.making_step{
+        session.making_step = false;
+    }
 }
 
 pub fn increase_awareness(awareness: &mut Awarness, max_awareness: i8) {

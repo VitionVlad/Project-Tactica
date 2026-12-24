@@ -461,6 +461,8 @@ pub fn update(session: &mut GameSession) {
         }
     }
 
+    session.scn.exec(&mut session.eng);
+
     match session.use_rt_lighting{
         true => {
             session.ltviewport.object.physic_object.scale.x =
@@ -770,6 +772,4 @@ pub fn update(session: &mut GameSession) {
     if session.scn.objects[session.pivot.id].physic_object.pos.x >= session.x_max_lv - 0.25{
         session.game_state = GameState::DemoEnd;
     }
-
-    session.scn.exec(&mut session.eng);
 }
