@@ -617,6 +617,9 @@ pub fn update(session: &mut GameSession) {
                 txt.exec(&mut session.eng, " ");
             }
 
+            session.scn.objects[session.pivot.id].physic_object.speed = Vec3{x: 0.0, y: 0.0, z: 0.0};
+            session.scn.objects[session.pivot.id].physic_object.acceleration = Vec3{x: 0.0, y: 0.0, z: 0.0};
+
             viewport.scale.x = session.eng.render.resolution_x as f32;
             viewport.scale.y = session.eng.render.resolution_y as f32;
             viewport.pos.x = 0.0;

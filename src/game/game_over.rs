@@ -195,6 +195,8 @@ pub fn handle_gom(session: &mut GameSession){
             session.pivot.tbtmode = false;
             session.making_step = false;
             session.scn.objects[session.pivot.id].physic_object.pos = session.pivot.start_pos;
+            session.scn.objects[session.pivot.id].physic_object.speed = Vec3{x: 0.0, y: 0.0, z: 0.0};
+            session.scn.objects[session.pivot.id].physic_object.acceleration = Vec3{x: 0.0, y: 0.0, z: 0.0};
             for enemy in &mut session.enemies {
                 enemy.alive = true;
                 enemy.plate_id = enemy.initial_tile_id;
@@ -213,6 +215,7 @@ pub fn handle_gom(session: &mut GameSession){
             session.viewport.object.mesh.ubo[52] = 0.0;
 
             session.returning_to_game = false;
+            session.eng.logic_frametime = 0.0;
             session.game_state = super::GameState::InGame;
         }
     } else {

@@ -35,7 +35,7 @@ layout(binding = 2) uniform texture2DArray tex;
 layout(binding = 3) uniform sampler imageSampler;
 
 void main() {
-    vec2 luv = vec2(uv.x, uv.y);
+    vec2 luv = vec2(uv.x + (1.0/mi.rtinfo.a)*mi.rtinfo.z, uv.y);
     outColor = vec4(texture(sampler2DArray(tex, imageSampler), vec3(luv, 0)).rgb, 1.0);
     outMaterial.r = texture(sampler2DArray(tex, imageSampler), vec3(luv, 1)).r;
     outMaterial.g = texture(sampler2DArray(tex, imageSampler), vec3(luv, 1)).g;

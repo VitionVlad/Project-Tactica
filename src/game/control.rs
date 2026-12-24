@@ -225,11 +225,7 @@ fn update_adventure_controls(session: &mut GameSession) {
     //}
 
     let pivot_id = session.pivot.id;
-    if session
-        .eng
-        .control
-        .get_key_state(session.keyboard_bindings.arrows[0].keycode as u32)
-    {
+    if session.eng.control.get_key_state(session.keyboard_bindings.arrows[0].keycode as u32){
         session.scn.objects[pivot_id].physic_object.acceleration.z += SPEED;
         session.current_dir = Vec3 {
             x: 0.0,
@@ -238,11 +234,7 @@ fn update_adventure_controls(session: &mut GameSession) {
         };
         session.speakers[3].volume = 0.25;
     }
-    if session
-        .eng
-        .control
-        .get_key_state(session.keyboard_bindings.arrows[1].keycode as u32)
-    {
+    if session.eng.control.get_key_state(session.keyboard_bindings.arrows[1].keycode as u32){
         session.scn.objects[pivot_id].physic_object.acceleration.z -= SPEED;
         session.current_dir = Vec3 {
             x: 0.0,
@@ -251,11 +243,7 @@ fn update_adventure_controls(session: &mut GameSession) {
         };
         session.speakers[3].volume = 0.25;
     }
-    if session
-        .eng
-        .control
-        .get_key_state(session.keyboard_bindings.arrows[2].keycode as u32)
-    {
+    if session.eng.control.get_key_state(session.keyboard_bindings.arrows[2].keycode as u32){
         session.scn.objects[pivot_id].physic_object.acceleration.x += SPEED;
         session.current_dir = Vec3 {
             x: 1.0,
@@ -264,11 +252,7 @@ fn update_adventure_controls(session: &mut GameSession) {
         };
         session.speakers[3].volume = 0.25;
     }
-    if session
-        .eng
-        .control
-        .get_key_state(session.keyboard_bindings.arrows[3].keycode as u32)
-    {
+    if session.eng.control.get_key_state(session.keyboard_bindings.arrows[3].keycode as u32){
         session.scn.objects[pivot_id].physic_object.acceleration.x -= SPEED;
         session.current_dir = Vec3 {
             x: -1.0,
@@ -277,12 +261,7 @@ fn update_adventure_controls(session: &mut GameSession) {
         };
         session.speakers[3].volume = 0.25;
     }
-    if session
-        .eng
-        .control
-        .get_key_state(session.keyboard_bindings.abxy[0].keycode as u32)
-        && session.action_cooldown <= 0.0
-    {
+    if session.eng.control.get_key_state(session.keyboard_bindings.abxy[0].keycode as u32) && session.action_cooldown <= 0.0{
         if session.object_holding.is_none() {
             session.object_holding = Some((None, session.current_dir));
             let point = session.scn.objects[pivot_id].physic_object.pos + session.current_dir;
