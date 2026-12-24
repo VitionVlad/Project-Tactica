@@ -452,21 +452,10 @@ pub fn initialize() -> GameSession {
 
     let mut x_max_lv = 0.0;
 
-    let mut idle_anim_indices = vec![0, 0, 0, 0, 0, 0];
-    let mut walking_anim_indices = vec![0, 0, 0, 0, 0, 0];
-
-    let mut weframes = [
-        Vec::new(),
-        Vec::new(),
-        Vec::new(),
-        Vec::new(),
-        Vec::new(),
-        Vec::new(),
-    ];
-
     let mut animind = 0;
 
     for i in 0..scn.objects.len() {//weframex, x 1..6
+        scn.objects[i].mesh.ubo[55] = 1.0;
         let name = scn.objects[i].name.clone();
         if name.contains("pivot") {
             pivot.id = i;
@@ -521,24 +510,6 @@ pub fn initialize() -> GameSession {
             };
             lastltmt.shadow = true;
             eng.used_light_count += 1;
-        }else if name.contains("iframe") {
-            let ind = name[6..].parse::<usize>().unwrap_or(0);
-            idle_anim_indices[ind-1] = i;
-        }else if name.contains("wframe") {
-            let ind = name[6..].parse::<usize>().unwrap_or(0);
-            walking_anim_indices[ind-1] = i;
-        }else if name.contains("weframe1") {
-            weframes[0].push(i);
-        }else if name.contains("weframe2") {
-            weframes[1].push(i);
-        }else if name.contains("weframe3") {
-            weframes[2].push(i);
-        }else if name.contains("weframe4") {
-            weframes[3].push(i);
-        }else if name.contains("weframe5") {
-            weframes[4].push(i);
-        }else if name.contains("weframe6") {
-            weframes[5].push(i);
         }
         if name.contains("ns_") {
             scn.objects[i].physic_object.solid = false;
@@ -638,8 +609,6 @@ pub fn initialize() -> GameSession {
         awarness_signs: awaspr,
         ui_scale: 1.0,
         pivot,
-        idle_anim_indices,
-        walking_anim_indices,
         tbtplates,
         enemies,
         physics_objects,
@@ -742,10 +711,8 @@ pub fn initialize() -> GameSession {
         x_max_lv,
         lgtext,
         first10: 0,
-        last_move_direction: crate::game::Direction::Right,
         current_anim_frame: 0,
         anim_counter: 0,
-        weframes,
     };
 
     load_settings(&mut session);

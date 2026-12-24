@@ -406,8 +406,6 @@ pub struct GameSession {
     pub logo: UIplane,
     pub ui_scale: f32,
     pub pivot: Pivot,
-    pub idle_anim_indices: Vec<usize>,
-    pub walking_anim_indices: Vec<usize>,
     pub tbtplates: Vec<TBTplate>,
     pub enemies: Vec<Enemy>,
     pub physics_objects: Vec<(usize, Vec3)>,
@@ -417,7 +415,7 @@ pub struct GameSession {
     pub making_step: bool,
     pub object_holding: Option<(Option<usize>, Vec3)>,
     pub current_dir: Vec3,
-    pub action_cooldown: f64,
+    pub action_cooldown: f64,  
     pub returning_to_game: bool,
     pub frame_count: u32,
     pub speakers: Vec<Speaker>,
@@ -445,10 +443,8 @@ pub struct GameSession {
     pub x_max_lv: f32,
     pub lgtext: UItext,
     pub first10: u8,
-    pub last_move_direction: Direction,
     pub current_anim_frame: usize,
     pub anim_counter: usize,
-    pub weframes: [Vec<usize>; 6],
 }
 
 pub fn do_paper_sound(session: &mut GameSession) {

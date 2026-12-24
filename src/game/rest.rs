@@ -461,10 +461,6 @@ pub fn update(session: &mut GameSession) {
         }
     }
 
-    session.scn.objects[session.pivot.id].draw = false;
-    session.scn.objects[session.pivot.id].draw_shadow = false;
-    session.scn.exec(&mut session.eng);
-
     match session.use_rt_lighting{
         true => {
             session.ltviewport.object.physic_object.scale.x =
@@ -509,14 +505,6 @@ pub fn update(session: &mut GameSession) {
     }
 
     session.scn.objects[session.pivot.id].mesh.ubo[52] = 1.0;
-    for idleanim in session.idle_anim_indices.iter() {
-        session.scn.objects[*idleanim].mesh.ubo[52] = 1.0;
-        session.scn.objects[*idleanim].mesh.ubo[53] = 0.0;
-    }
-    for walkanim in session.walking_anim_indices.iter() {
-        session.scn.objects[*walkanim].mesh.ubo[52] = 1.0;
-        session.scn.objects[*walkanim].mesh.ubo[53] = 0.0;
-    }
 
     if !session.pivot.tbtmode {
         session.bwgcoef = 0.0;
@@ -551,12 +539,6 @@ pub fn update(session: &mut GameSession) {
         }
     } else {
         session.scn.objects[session.pivot.id].mesh.ubo[53] = 1.0;
-        for idleanim in session.idle_anim_indices.iter() {
-            session.scn.objects[*idleanim].mesh.ubo[53] = 1.0;
-        }
-        for walkanim in session.walking_anim_indices.iter() {
-            session.scn.objects[*walkanim].mesh.ubo[53] = 1.0;
-        }
         for enemy in &session.enemies {
             session.scn.objects[enemy.id].mesh.ubo[53] = 1.0;
         }
@@ -788,4 +770,6 @@ pub fn update(session: &mut GameSession) {
     if session.scn.objects[session.pivot.id].physic_object.pos.x >= session.x_max_lv - 0.25{
         session.game_state = GameState::DemoEnd;
     }
+
+    session.scn.exec(&mut session.eng);
 }

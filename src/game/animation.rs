@@ -1,103 +1,28 @@
 use crate::{engine::math::{vec3::Vec3}, game::GameSession};
 
 pub fn pivot_animation(session: &mut GameSession){
+    session.scn.objects[session.pivot.id].mesh.ubo[55] = 12.0;
     let speedx = session.scn.objects[session.pivot.id].physic_object.speed.x;
     let speedz = session.scn.objects[session.pivot.id].physic_object.speed.z;
     if speedx > 0.1{
-        session.last_move_direction = crate::game::Direction::Right;
+        session.scn.objects[session.pivot.id].physic_object.rot = Vec3{x: 1.5708, y: 0.0, z: 0.0}.to_quat();
     }else if speedx < -0.1{
-        session.last_move_direction = crate::game::Direction::Left;
+        session.scn.objects[session.pivot.id].physic_object.rot = Vec3{x: 1.5708, y: 3.14159, z: 0.0}.to_quat();
     }
     if speedx.abs().max(speedz.abs()) > 0.5 {
-        for i in 0..session.idle_anim_indices.len(){
-            session.scn.objects[session.idle_anim_indices[i]].physic_object.solid = false;
-            session.scn.objects[session.idle_anim_indices[i]].physic_object.pos = session.scn.objects[session.pivot.id].physic_object.pos;
-            session.scn.objects[session.idle_anim_indices[i]].physic_object.rot = Vec3{x: 1.5708, y: match session.last_move_direction {
-                crate::game::Direction::Right => 0.0,
-                crate::game::Direction::Left => 3.14159,
-                _ => 0.0,
-            }, z: 0.0}.to_quat();
-            session.scn.objects[session.idle_anim_indices[i]].draw = false;
-        }
-        for i in 0..session.walking_anim_indices.len(){
-            session.scn.objects[session.walking_anim_indices[i]].physic_object.solid = false;
-            session.scn.objects[session.walking_anim_indices[i]].physic_object.pos = session.scn.objects[session.pivot.id].physic_object.pos;
-            session.scn.objects[session.walking_anim_indices[i]].physic_object.rot = Vec3{x: 1.5708, y: match session.last_move_direction {
-                crate::game::Direction::Right => 0.0,
-                crate::game::Direction::Left => 3.14159,
-                _ => 0.0,
-            }, z: 0.0}.to_quat();
-            if i == session.current_anim_frame{
-                session.scn.objects[session.walking_anim_indices[i]].draw = true;
-            }else{
-                session.scn.objects[session.walking_anim_indices[i]].draw = false;
-            }
-        }
+        session.scn.objects[session.pivot.id].mesh.ubo[54] = session.current_anim_frame as f32 + 6.0;
     }else{
-        for i in 0..session.idle_anim_indices.len(){
-            session.scn.objects[session.idle_anim_indices[i]].physic_object.solid = false;
-            session.scn.objects[session.idle_anim_indices[i]].physic_object.pos = session.scn.objects[session.pivot.id].physic_object.pos;
-            session.scn.objects[session.idle_anim_indices[i]].physic_object.rot = Vec3{x: 1.5708, y: match session.last_move_direction {
-                crate::game::Direction::Right => 0.0,
-                crate::game::Direction::Left => 3.14159,
-                _ => 0.0,
-            }, z: 0.0}.to_quat();
-            if i == session.current_anim_frame{
-                session.scn.objects[session.idle_anim_indices[i]].draw = true;
-            }else{
-                session.scn.objects[session.idle_anim_indices[i]].draw = false;
-            }
-        }
-        for i in 0..session.walking_anim_indices.len(){
-            session.scn.objects[session.walking_anim_indices[i]].physic_object.solid = false;
-            session.scn.objects[session.walking_anim_indices[i]].physic_object.pos = session.scn.objects[session.pivot.id].physic_object.pos;
-            session.scn.objects[session.walking_anim_indices[i]].physic_object.rot = Vec3{x: 1.5708, y: match session.last_move_direction {
-                crate::game::Direction::Right => 0.0,
-                crate::game::Direction::Left => 3.14159,
-                _ => 0.0,
-            }, z: 0.0}.to_quat();
-            session.scn.objects[session.walking_anim_indices[i]].draw = false;
-            //session.scn.objects[session.walking_anim_indices[i]].exec(&mut session.eng);
-        }
+        session.scn.objects[session.pivot.id].mesh.ubo[54] = session.current_anim_frame as f32;
     }
 
-    for i in 0..session.weframes.len(){
-        if i == session.current_anim_frame{
-            for j in 0..session.weframes[i].len(){
-                let ind = session.weframes[i][j];
-                session.scn.objects[ind].physic_object.pos = session.scn.objects[session.enemies[j].id].physic_object.pos;
-                let speedx = session.scn.objects[session.enemies[j].id].physic_object.speed.x;
-                let speedz = session.scn.objects[session.enemies[j].id].physic_object.speed.z;
-                if speedx.abs().max(speedz.abs()) > 0.5 {
-                    session.scn.objects[ind].physic_object.solid = false;
-                    session.scn.objects[ind].draw = true;
-                    session.scn.objects[ind].draw_shadow = true;
-                    session.scn.objects[ind].mesh.ubo[53] = 1.0;
-
-                    session.scn.objects[session.enemies[j].id].draw = false;
-                    session.scn.objects[session.enemies[j].id].draw_shadow = false;
-                }else{
-                    session.scn.objects[ind].physic_object.solid = false;
-                    session.scn.objects[ind].draw = false;
-                    session.scn.objects[ind].draw_shadow = false;
-                    session.scn.objects[ind].mesh.ubo[53] = 1.0;
-
-                    session.scn.objects[session.enemies[j].id].draw = true;
-                    session.scn.objects[session.enemies[j].id].draw_shadow = true;
-                }
-            }   
+    for enemy in &session.enemies {
+        session.scn.objects[enemy.id].mesh.ubo[55] = 7.0;
+        let speedx = session.scn.objects[enemy.id].physic_object.speed.x;
+        let speedz = session.scn.objects[enemy.id].physic_object.speed.z;
+        if speedx.abs().max(speedz.abs()) > 0.5 {
+            session.scn.objects[enemy.id].mesh.ubo[54] = session.current_anim_frame as f32 + 1.0;
         }else{
-            for j in 0..session.weframes[i].len(){
-                session.scn.objects[session.enemies[j].id].draw = true;
-                session.scn.objects[session.enemies[j].id].draw_shadow = true;
-
-                let ind = session.weframes[i][j];
-                session.scn.objects[ind].physic_object.pos = session.scn.objects[session.enemies[j].id].physic_object.pos;
-                session.scn.objects[ind].draw = false;
-                session.scn.objects[ind].draw_shadow = false;
-                session.scn.objects[ind].physic_object.solid = false;
-                session.scn.objects[ind].mesh.ubo[53] = 1.0;
-            }
+            session.scn.objects[enemy.id].mesh.ubo[54] = 0.0;
         }
     }
 }
