@@ -1,6 +1,7 @@
-<img width="1919" height="273" alt="Screenshot 2026-11-09 174637" src="https://github.com/user-attachments/assets/47473d62-c08f-4b0b-b9bd-96a05af3b21d" />
+<img width="1904" height="356" alt="Captură de ecran din 2026-12-24 la 15 02 24" src="https://github.com/user-attachments/assets/1c0289a0-9df3-47d1-b5fb-c7bdc1d9dc6a" />
 Hello, my friend! This is the GitHub repository for my new game, or more precisely a demo, which doesn't have a name yet, so for now it's simply called Project Tactica. It's still a work in progress and there is a lot left to do. Here I want to share what has been done so far and what I'm planning to add.  
-<img width="1920" height="1080" alt="Screenshot 2026-11-09 174716" src="https://github.com/user-attachments/assets/9c4fcd17-6836-47e5-81d7-e4bb053d9e7d" />  
+<img width="1920" height="1080" alt="Captură de ecran din 2026-12-24 la 15 02 02" src="https://github.com/user-attachments/assets/e85f355e-7175-41cb-b2cb-4680ecafef33" />
+<img width="1920" height="1080" alt="Captură de ecran din 2026-12-24 la 15 09 55" src="https://github.com/user-attachments/assets/4196ffe7-6421-4a14-9a4a-ad3c77789e94" />
 
 # About the demo
 
@@ -25,7 +26,7 @@ I think this is enough to understand the game flow.
 
 # Engine
 
-The game runs on my own engine, **schnellwerke**, currently at version 4.0 and still under development. The purpose of this demo is to finalize the native version of the engine; the web version will come later.
+The game runs on my own engine, **schnellwerke**, currently at version 4.0 and still under development. The purpose of this demo is to finalize the native version of the engine; the web version will come later. This demo can run on Windows, Linux and even MacOS (via KosmicKrisp)
 
 # Rendering
 
@@ -34,7 +35,8 @@ The demo uses all the new engine features, especially the new lighting system. T
 - **Software ray tracing (RT) shader.** The lighting was designed with this path in mind, and the game looks better with it.
 - **Classic PBR rasterization.** Still available, intended for weaker devices.
 
-GPU requirements aren't very high. The demo runs at about **30 FPS at 0.5 resolution scale at 1080p** on the integrated Vega 7 of a Ryzen 5600G. That isn't a very impressive result, but I think the vast majority of dedicated GPUs will outperform it, since the software RT path depends heavily on memory bandwidth and raw compute. Vega 7 is roughly comparable to the PS4 or Steam Deck class (the Deck has faster memory).
+GPU requirements aren't very high. The demo runs at about **30 FPS at 0.5 resolution scale at 1080p** on the integrated Vega 7 of a Ryzen 5600G. That isn't a very impressive result, but I think the vast majority of dedicated GPUs will outperform it, since the software RT path depends heavily on memory bandwidth and raw compute. Vega 7 is roughly comparable to the PS4 or Steam Deck class (the Deck has faster memory).  
+UPD. I tested this demo on Macbook Neo with A18 Pro CPU and it's 5 core iGPU, as my tests have shown, it outperform Ryzen 5600G and Vega 7 in both CPU and GPU performance. GPU variance may be from 2x to 4x in gameplay, alowing to play in either more FPS or higher resolution(around 60fps at 1080p with 0.5 resolution scale, RT shader), thanks to higher memory bandwith and more raw computational power. CPU with native flags (but with no priority set, it might be running on efficiency core!) outperforms Ryzen by 30%-50%. Pure techincally this demo should be completely playble on any Apple Silicon Mac.  
 
 # Requirements
 
