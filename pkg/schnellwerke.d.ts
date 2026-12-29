@@ -1,6 +1,28 @@
 /* tslint:disable */
 /* eslint-disable */
 
+/**
+ * Chroma subsampling format
+ */
+export enum ChromaSampling {
+    /**
+     * Both vertically and horizontally subsampled.
+     */
+    Cs420 = 0,
+    /**
+     * Horizontally subsampled.
+     */
+    Cs422 = 1,
+    /**
+     * Not subsampled.
+     */
+    Cs444 = 2,
+    /**
+     * Monochrome.
+     */
+    Cs400 = 3,
+}
+
 export function maina(): Promise<void>;
 
 export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembly.Module;
@@ -8,9 +30,10 @@ export type InitInput = RequestInfo | URL | Response | BufferSource | WebAssembl
 export interface InitOutput {
     readonly memory: WebAssembly.Memory;
     readonly maina: () => any;
-    readonly wasm_bindgen_77f60029ed424f89___convert__closures_____invoke___wasm_bindgen_77f60029ed424f89___JsValue__core_37adf5fa73ae8b92___result__Result_____wasm_bindgen_77f60029ed424f89___JsError___true_: (a: number, b: number, c: any) => [number, number];
-    readonly wasm_bindgen_77f60029ed424f89___convert__closures_____invoke___js_sys_5d1c79404ef1ae6a___Function_fn_wasm_bindgen_77f60029ed424f89___JsValue_____wasm_bindgen_77f60029ed424f89___sys__Undefined___js_sys_5d1c79404ef1ae6a___Function_fn_wasm_bindgen_77f60029ed424f89___JsValue_____wasm_bindgen_77f60029ed424f89___sys__Undefined_______true_: (a: number, b: number, c: any, d: any) => void;
-    readonly wasm_bindgen_77f60029ed424f89___convert__closures_____invoke_______true_: (a: number, b: number) => void;
+    readonly wasm_bindgen_7ddbafb991639cab___convert__closures_____invoke___wasm_bindgen_7ddbafb991639cab___JsValue__core_37adf5fa73ae8b92___result__Result_____wasm_bindgen_7ddbafb991639cab___JsError___true_: (a: number, b: number, c: any) => [number, number];
+    readonly wasm_bindgen_7ddbafb991639cab___convert__closures_____invoke___js_sys_ffc6f1d60829f1bf___Function_fn_wasm_bindgen_7ddbafb991639cab___JsValue_____wasm_bindgen_7ddbafb991639cab___sys__Undefined___js_sys_ffc6f1d60829f1bf___Function_fn_wasm_bindgen_7ddbafb991639cab___JsValue_____wasm_bindgen_7ddbafb991639cab___sys__Undefined_______true_: (a: number, b: number, c: any, d: any) => void;
+    readonly wasm_bindgen_7ddbafb991639cab___convert__closures_____invoke___bool__true_: (a: number, b: number) => number;
+    readonly wasm_bindgen_7ddbafb991639cab___convert__closures_____invoke_______true_: (a: number, b: number) => void;
     readonly __wbindgen_malloc: (a: number, b: number) => number;
     readonly __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
     readonly __wbindgen_exn_store: (a: number) => void;

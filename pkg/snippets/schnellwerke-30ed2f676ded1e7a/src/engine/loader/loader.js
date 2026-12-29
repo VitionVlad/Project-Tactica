@@ -16,7 +16,10 @@ export async function openfs(path){
         return strb;
     }
     const str = await fetch(path).then( r => r.bytes());
-    return str;
+    if(str.length > 0){
+        return str;
+    }
+    return Uint8Array([0]);
 }
 
 export function set_val(str, val){
