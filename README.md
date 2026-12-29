@@ -1,7 +1,7 @@
 <img width="1904" height="356" alt="Captură de ecran din 2026-12-24 la 15 02 24" src="https://github.com/user-attachments/assets/1c0289a0-9df3-47d1-b5fb-c7bdc1d9dc6a" />
 Hello, my friend! This is the GitHub repository for my new game, or more precisely a demo, which doesn't have a name yet, so for now it's simply called Project Tactica. It's still a work in progress and there is a lot left to do. Here I want to share what has been done so far and what I'm planning to add.  
-<img width="1920" height="1080" alt="Captură de ecran din 2026-12-24 la 15 02 02" src="https://github.com/user-attachments/assets/e85f355e-7175-41cb-b2cb-4680ecafef33" />
-<img width="1920" height="1080" alt="Captură de ecran din 2026-12-24 la 15 09 55" src="https://github.com/user-attachments/assets/4196ffe7-6421-4a14-9a4a-ad3c77789e94" />
+<img width="1408" height="881" alt="Captură de ecran din 2026-12-27 la 23 17 15" src="https://github.com/user-attachments/assets/2a427ab3-2517-4974-90b0-6d63a1cf3aea" />  
+<img width="1920" height="1080" alt="Captură de ecran din 2026-12-27 la 14 10 27" src="https://github.com/user-attachments/assets/c45f751a-fd25-4601-b1cc-9c043bf95913" />  
 
 # About the demo
 
