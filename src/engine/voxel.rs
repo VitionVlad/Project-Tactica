@@ -873,7 +873,7 @@ impl VoxelScene {
         let mut compression_active = false;
         let json = JsonF::from_text(&String::from_utf8(rjson).unwrap());
         let mut lvls = 0u32;
-        let mut ln = 0usize;
+        let mut ln = 0;
         for i in 0..json.other_nodes.len() {
             match json.other_nodes[i].name.as_str() {
                 "voxel_size" => voxelsize = json.other_nodes[i].numeral_val as f32,
@@ -885,7 +885,7 @@ impl VoxelScene {
                 "origin_z" => origin.z = json.other_nodes[i].numeral_val as f32,
                 "compression_active" => compression_active = json.other_nodes[i].bolean,
                 "levels" => lvls = json.other_nodes[i].numeral_val as u32,
-                "data_size" => ln = json.other_nodes[i].numeral_val as usize,
+                "data_size" => ln = json.other_nodes[i].numeral_val as u64,
                 _ => {}
             }
         }
@@ -916,8 +916,9 @@ impl VoxelScene {
                 }
                 let tail = payload[cursor..payload.len()].to_vec();
                 if ln == 0 {
-                    let expected_len = ((size[0] as f32) * (size[1] as f32) * (size[2] as f32) / voxelsize.powi(3)) as usize * 4;
-                    ln = expected_len as usize;
+                    let voxsz = (1.0 / voxelsize.powi(3)).ceil() as u64;
+                    let expected_len = (size[0] as u64) * (size[1] as u64) * (size[2] as u64) * voxsz * 4;
+                    ln = expected_len;
                 }
                 Self::decompress_data_impl(&entries, &tail, ln as usize)
             }
